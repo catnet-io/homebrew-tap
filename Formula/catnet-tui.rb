@@ -5,21 +5,21 @@
 class CatnetTui < Formula
   desc "Terminal UI scanner frontend for CatNet"
   homepage "https://github.com/catnet-io/tui"
-  version "0.1.1"
+  version "0.2.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/catnet-io/tui/releases/download/v0.1.1/catnet-tui_0.1.1_darwin_amd64.tar.gz"
-      sha256 "67d000b510aafa1c52610b5601702e7dba88c8146a444460beca5275dffd66f9"
+      url "https://github.com/catnet-io/tui/releases/download/v0.2.0/catnet-tui_0.2.0_darwin_amd64.tar.gz"
+      sha256 "9013038aad3948cd2c9b5329b35b68ffb32e4ed28154eaa620b15220b19a66b6"
 
       define_method(:install) do
         bin.install "catnet-tui"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/catnet-io/tui/releases/download/v0.1.1/catnet-tui_0.1.1_darwin_arm64.tar.gz"
-      sha256 "54bdd114dfd783da62c55afa34107a026c8a82b9b15e19bec246f9bfaa594dfb"
+      url "https://github.com/catnet-io/tui/releases/download/v0.2.0/catnet-tui_0.2.0_darwin_arm64.tar.gz"
+      sha256 "af45dc6c8eb35d66587bacc34d2dd4a7f14f99ca21ff222d584eca9cd1e3740a"
 
       define_method(:install) do
         bin.install "catnet-tui"
@@ -29,15 +29,15 @@ class CatnetTui < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/catnet-io/tui/releases/download/v0.1.1/catnet-tui_0.1.1_linux_amd64.tar.gz"
-      sha256 "c243ddc301a36c399e0d124f75bfac17961a29b2731c35ff4e22b0acdc27160a"
+      url "https://github.com/catnet-io/tui/releases/download/v0.2.0/catnet-tui_0.2.0_linux_amd64.tar.gz"
+      sha256 "cd75e080614e54f03581445417843a312fd477288c10b111f8288b303b786fd5"
       define_method(:install) do
         bin.install "catnet-tui"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/catnet-io/tui/releases/download/v0.1.1/catnet-tui_0.1.1_linux_arm64.tar.gz"
-      sha256 "eba91fbd1cfec8096256edcc429e6177f27cca258397895b9bdb1000da047cca"
+      url "https://github.com/catnet-io/tui/releases/download/v0.2.0/catnet-tui_0.2.0_linux_arm64.tar.gz"
+      sha256 "4470f3bff2c8e0b67fa757d212831dee32afdfb6263cd9fb865c2f47d7589198"
       define_method(:install) do
         bin.install "catnet-tui"
       end
