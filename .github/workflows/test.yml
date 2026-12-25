@@ -1,0 +1,32 @@
+name: Test packages
+
+# Runs for each release too, because GoReleaser pushes the package files to main.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  test:
+    name: ${{ matrix.system }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: Linux x86_64, os: ubuntu-latest }
+          - { system: macOS arm64, os: macos-15 }
+          - { system: macOS x86_64, os: macos-15-intel }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install, run, and remove every package
+        run: |
+          [ "$RUNNER_OS" != Linux ] || eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          ./scripts/test-packages.sh
